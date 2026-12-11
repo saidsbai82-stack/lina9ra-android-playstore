@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لعبة القراءة التفاعلية</title>
+    <meta name="description" content="لعبة تعليمية تفاعلية مشوقة لتعليم قراءة الحروف العربية بالحركات القصيرة، المدود، التنوين، المقاطع الصوتية، والكلمات مع النطق والتقييم." />
+    <meta property="og:title" content="لعبة القراءة التفاعلية" />
+    <meta property="og:description" content="لعبة تعليمية تفاعلية مشوقة لتعليم قراءة الحروف العربية بالحركات القصيرة، المدود، التنوين، المقاطع الصوتية، والكلمات مع النطق والتقييم." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#8fd3f8" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Baloo+Bhaijaan+2:wght@400;600;700;800&family=Lalezar&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Changa:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Readex+Pro:wght@400;500;600;700&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/assets/index-CoCM63Om.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cb0Rnlgk.css">
+  </head>
+  <body class="bg-sky-200 text-slate-900 antialiased font-sans select-none min-h-screen overflow-x-hidden">
+    <div id="root"></div>
+
+    <!-- تذكّر وضع ملء الشاشة بين الصفحات (يخدم مع nqra-wa-nafham.html) -->
+    <script>
+    (function () {
+      var FLAG = 'wantFullscreen';
+      var leaving = false;
+      window.addEventListener('pagehide', function () { leaving = true; });
+      window.addEventListener('beforeunload', function () { leaving = true; });
+
+      function fsEl() {
+        return document.fullscreenElement || document.webkitFullscreenElement || null;
+      }
+      function setFlag(on) {
+        try {
+          if (on) localStorage.setItem(FLAG, '1');
+          else localStorage.removeItem(FLAG);
+        } catch (e) {}
+      }
+      function wanted() {
+        try { return localStorage.getItem(FLAG) === '1'; } catch (e) { return false; }
+      }
+
+      // أي دخول/خروج من ملء الشاشة (بأي زر فالتطبيق) كيتسجل أوتوماتيكياً
+      function onChange() {
+        if (fsEl()) setFlag(true);
+        else if (!leaving) {
+          // خروج متعمد (Esc أو زر الخروج). كنتسناو شوية: إلا كانت الصفحة كتتبدل
+          // المتصفح كيخرج من ملء الشاشة قبل ما تتسد الصفحة، وما خاصناش نمسحو العلامة
+          setTimeout(function () {
+            if (!leaving && !fsEl() && document.visibilityState === 'visible') setFlag(false);
+          }, 600);
+        }
+      }
+      document.addEventListener('fullscreenchange', onChange);
+      document.addEventListener('webkitfullscreenchange', onChange);
+
+      // ملي كيرجع المستعمل من صفحة النصوص: أول لمسة كترجّع ملء الشاشة
+      function reenter() {
+        if (!wanted() || fsEl()) return;
+        var el = document.documentElement;
+        var req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) {
+          try {
+            var p = req.call(el);
+            if (p && p.catch) p.catch(function () {});
+          } catch (e) {}
+        }
+      }
+      if (wanted()) {
+        var once = function () {
+          document.removeEventListener('click', once);
+          document.removeEventListener('touchend', once);
+          // نستعمل مرحلة bubble باش ما نتعارضوش مع زر ملء الشاشة ديال التطبيق
+          setTimeout(reenter, 0);
+        };
+        document.addEventListener('click', once);
+        document.addEventListener('touchend', once);
+      }
+
+      /* ---- فتح صفحة النصوص داخل نفس الصفحة، باش ملء الشاشة ما يتقطعش ---- */
+      var READER_RE = /nqra-wa-nafham\.html$/;
+      var reader = null;
+
+      function openReader(url) {
+        if (reader) return;
+        var f = document.createElement('iframe');
+        f.src = url;
+        f.setAttribute('allow', 'fullscreen; autoplay');
+        f.title = 'نقرأ ونفهم';
+        f.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:2147483000;background:#e4f4fd';
+        document.body.appendChild(f);
+        reader = f;
+        try { history.pushState({ reader: 1 }, ''); } catch (e) {}
+      }
+      function closeReader() {
+        if (!reader) return;
+        if (reader.parentNode) reader.parentNode.removeChild(reader);
+        reader = null;
+      }
+
+      // زر الرجوع ديال الهاتف/المتصفح كيسد صفحة النصوص ويرجع للرئيسية
+      window.addEventListener('popstate', function () { if (reader) closeReader(); });
+
+      // زر "قراءة الحروف" داخل صفحة النصوص كيبعث رسالة باش تتسد
+      window.addEventListener('message', function (e) {
+        if (e.origin !== location.origin) return;
+        if (e.data && e.data.type === 'close-reader') {
+          if (history.state && history.state.reader) history.back();
+          else closeReader();
+        }
+      });
+
+      // إلا كنا فملء الشاشة وضغط المستعمل على رابط النصوص: نفتحوه داخل نفس الصفحة
+      document.addEventListener('click', function (e) {
+        if (!fsEl() || reader) return;
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var u;
+        try { u = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+        if (u.origin !== location.origin || !READER_RE.test(u.pathname)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openReader(u.href);
+      }, true);
+
+      // احتياط: إلا كان الانتقال بالكود (window.location) وماشي برابط
+      if (window.navigation && window.navigation.addEventListener) {
+        window.navigation.addEventListener('navigate', function (e) {
+          if (!fsEl() || reader || !e.cancelable || e.navigationType === 'traverse') return;
+          var u;
+          try { u = new URL(e.destination.url); } catch (err) { return; }
+          if (u.origin === location.origin && READER_RE.test(u.pathname)) {
+            e.preventDefault();
+            openReader(u.href);
+          }
+        });
+      }
+    })();
+    </script>
+
+  </body>
+</html>

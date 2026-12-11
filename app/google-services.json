@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "1040247323713",
+    "project_id": "gleaming-stone-hwpgt",
+    "storage_bucket": "gleaming-stone-hwpgt.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1040247323713:android:dcb4526f25b91ba300dac0",
+        "android_client_info": {
+          "package_name": "com.learnwithbrotes.readingkids"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1040247323713-4os8l1a4vu17l89a0vbebr65p3puuce8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.learnwithbrotes.readingkids",
+            "certificate_hash": "079e60cd3bdf0bfcba3bb447138869f56f158d08"
+          }
+        },
+        {
+          "client_id": "1040247323713-dmelmsb2reqfgjvldbrhfd1rolu72lvu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.learnwithbrotes.readingkids",
+            "certificate_hash": "3410a3f8ab67c88321656e64bdd1bb2d61dbd406"
+          }
+        },
+        {
+          "client_id": "1040247323713-h289f7f706f3p9h4dk571ceoa05nkh0r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDXoXiGjXM__Ct25jriH7Z5ELl389lW6vE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1040247323713-h289f7f706f3p9h4dk571ceoa05nkh0r.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

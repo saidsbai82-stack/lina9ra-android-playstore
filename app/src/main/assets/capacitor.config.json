@@ -1,0 +1,13 @@
+{
+	"appId": "com.learnwithbrotes.readingkids",
+	"appName": "لنقرأ معاً",
+	"webDir": "dist",
+	"plugins": {
+		"FirebaseAuthentication": {
+			"skipNativeAuth": true,
+			"providers": [
+				"google.com"
+			]
+		}
+	}
+}

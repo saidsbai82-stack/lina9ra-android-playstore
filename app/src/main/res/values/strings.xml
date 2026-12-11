@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">لنقرأ معاً</string>
+    <string name="title_activity_main">لنقرأ معاً</string>
+    <string name="package_name">com.learnwithbrotes.readingkids</string>
+    <string name="custom_url_scheme">com.learnwithbrotes.readingkids</string>
+</resources>
